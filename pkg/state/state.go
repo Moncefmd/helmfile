@@ -331,6 +331,7 @@ type ReleaseSpec struct {
 
 	ValuesTemplate    []any      `yaml:"valuesTemplate,omitempty"`
 	SetValuesTemplate []SetValue `yaml:"setTemplate,omitempty"`
+	TemplateArgs      []string   `yaml:"templateArgs,omitempty"`
 
 	// Capabilities.APIVersions
 	ApiVersions []string `yaml:"apiVersions,omitempty"`
@@ -2904,6 +2905,7 @@ func (st *HelmState) flagsForTemplate(helm helmexec.Interface, release *ReleaseS
 	var flags []string
 	flags = st.appendChartVersionFlags(flags, release)
 	flags = st.appendHelmXFlags(flags, release)
+	flags = append(flags, release.TemplateArgs...)
 
 	var postRendererArgs []string
 	var showOnly []string
